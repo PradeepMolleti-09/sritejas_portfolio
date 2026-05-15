@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --color-brand-bg: transparent;
+  --color-brand-text: #ffffff;
+  --color-brand-secondary: #a3a3a3;
+  --color-brand-border: rgba(255,255,255,0.1);
+}
+
+@layer base {
+  body {
+    @apply text-white font-sans antialiased;
+    background-image: url('./assets/change_the_color_to_night_202605140917.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-white;
+  }
+}
+
+*, ::after, ::before {
+  box-sizing: border-box;
+}
+
+/* Custom transitions and animations */
+.transition-editorial {
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hover-image-zoom {
+  @apply overflow-hidden rounded-sm;
+}
+
+.hover-image-zoom img {
+  @apply transition-transform duration-700 ease-out;
+}
+
+.hover-image-zoom:hover img {
+  @apply scale-105;
+}
